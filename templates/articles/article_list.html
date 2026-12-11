@@ -1,0 +1,47 @@
+{% extends 'articles/base.html' %}
+
+{% block title %}Все публикации{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">ВАША БИБЛИОТЕКА</p>
+        <h1>Публикации</h1>
+        <p class="page-description">Создавайте, просматривайте и редактируйте свои статьи.</p>
+    </div>
+    <a class="button button--primary heading-button" href="{% url 'articles:create' %}">＋ Создать статью</a>
+</section>
+
+{% if articles %}
+    <div class="article-count">Всего публикаций: <strong>{{ articles|length }}</strong></div>
+    <section class="article-list" aria-label="Список публикаций">
+        {% for article in articles %}
+            <article class="article-card">
+                <div class="article-card__topline">
+                    <span class="article-label">ПУБЛИКАЦИЯ</span>
+                    <span class="article-date">{{ article.created_at|date:'d.m.Y · H:i' }}</span>
+                </div>
+                <h2>{{ article.title }}</h2>
+                <div class="article-excerpt">{{ article.content|linebreaks }}</div>
+                {% if article.updated_at != article.created_at %}
+                    <p class="updated-note">Изменено: {{ article.updated_at|date:'d.m.Y · H:i' }}</p>
+                {% endif %}
+                <div class="article-actions">
+                    <a class="text-link" href="{% url 'articles:edit' article.pk %}">Редактировать <span aria-hidden="true">→</span></a>
+                    <form method="post" action="{% url 'articles:delete' article.pk %}" onsubmit="return confirm('Удалить эту публикацию?');">
+                        {% csrf_token %}
+                        <button class="text-button text-button--danger" type="submit">Удалить</button>
+                    </form>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% else %}
+    <section class="empty-state">
+        <div class="empty-icon" aria-hidden="true">✎</div>
+        <h2>Пока нет публикаций</h2>
+        <p>Создайте первую статью — она появится здесь.</p>
+        <a class="button button--primary" href="{% url 'articles:create' %}">Создать первую статью</a>
+    </section>
+{% endif %}
+{% endblock %}

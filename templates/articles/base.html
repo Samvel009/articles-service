@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Мини-сервис для создания и редактирования публикаций">
+    <title>{% block title %}Публикации{% endblock %} — ArticleHub</title>
+    <link rel="stylesheet" href="{% static 'articles/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'articles:list' %}">
+                <span class="brand-mark">A</span>
+                <span>ArticleHub</span>
+            </a>
+            <nav class="main-nav" aria-label="Главная навигация">
+                <a href="{% url 'articles:list' %}">Все публикации</a>
+                <a class="nav-cta" href="{% url 'articles:create' %}">＋ Новая статья</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {% if messages %}
+            <div class="messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="message message--{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">ArticleHub <span>·</span> Учебный мини-сервис на Django</div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends 'articles/base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <a class="back-link" href="{% url 'articles:list' %}">← Назад к публикациям</a>
+    <section class="form-card">
+        <p class="eyebrow">РЕДАКТОР ПУБЛИКАЦИЙ</p>
+        <h1>{{ page_title }}</h1>
+        <p class="page-description">Заполните поля ниже. После сохранения публикация появится в общем списке.</p>
+
+        <form method="post" class="article-form" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="field-group">
+                <label for="{{ form.title.id_for_label }}">Заголовок</label>
+                {{ form.title }}
+                {% if form.title.help_text %}<small class="field-help">{{ form.title.help_text }}</small>{% endif %}
+                {% for error in form.title.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            </div>
+
+            <div class="field-group">
+                <label for="{{ form.content.id_for_label }}">Содержание</label>
+                {{ form.content }}
+                {% if form.content.help_text %}<small class="field-help">{{ form.content.help_text }}</small>{% endif %}
+                {% for error in form.content.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            </div>
+
+            <div class="form-actions">
+                <button class="button button--primary" type="submit">{{ submit_label }}</button>
+                <a class="button button--secondary" href="{% url 'articles:list' %}">Отмена</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}
